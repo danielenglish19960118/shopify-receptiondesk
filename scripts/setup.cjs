@@ -1,12 +1,9 @@
-// Container start setup: prisma generate + migrate deploy, with
-// DATABASE_URL forced to ?schema=receptiondesk (shared Recoverly Postgres).
+// Container start: prisma generate + db push (NOT migrate deploy).
+// db push needs no shadow database and creates no _prisma_migrations,
+// avoiding P3014 on shared Postgres without CREATE SCHEMA permission.
+// Session table is receptiondesk_session in public (@@map prefix).
 const { execFileSync } = require("child_process");
-const { withReceptionDeskSchema } = require("../app/lib/database-url.cjs");
-
-const env = {
-  ...process.env,
-  DATABASE_URL: withReceptionDeskSchema(process.env.DATABASE_URL),
-};
-for (const args of [["generate"], ["migrate", "deploy"]]) {
-  execFileSync("npx", ["prisma", ...args], { stdio: "inherit", env });
-}
+const { withPublicSchema } = require("../app/lib/database-url.cjs");
+const env = { ...process.env, DATABASE_URL: withPublicSchema(process.env.DATABASE_URL) };
+execFileSync("npx", ["prisma", "generate"], { stdio: "inherit", env });
+execFileSync("npx", ["prisma", "db", "push", "--skip-generate"], { stdio: "inherit", env });

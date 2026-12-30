@@ -1,7 +1,6 @@
--- Shared Recoverly Postgres: ReceptionDesk lives in its own schema.
-CREATE SCHEMA IF NOT EXISTS "receptiondesk";
-
-CREATE TABLE "receptiondesk"."Session" (
+-- Shared Recoverly Postgres, public schema, prefixed table (no CREATE SCHEMA;
+-- setup uses prisma db push --skip-generate, avoiding P3014 shadow DB).
+CREATE TABLE "public"."receptiondesk_session" (
     "id" TEXT NOT NULL,
     "shop" TEXT NOT NULL,
     "state" TEXT NOT NULL,
@@ -19,5 +18,5 @@ CREATE TABLE "receptiondesk"."Session" (
     "emailVerified" BOOLEAN DEFAULT false,
     "refreshToken" TEXT,
     "refreshTokenExpires" TIMESTAMP(3),
-    CONSTRAINT "Session_pkey" PRIMARY KEY ("id")
+    CONSTRAINT "receptiondesk_session_pkey" PRIMARY KEY ("id")
 );
