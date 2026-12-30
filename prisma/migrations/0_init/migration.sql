@@ -1,4 +1,7 @@
-CREATE TABLE "Session" (
+-- Shared Recoverly Postgres: ReceptionDesk lives in its own schema.
+CREATE SCHEMA IF NOT EXISTS "receptiondesk";
+
+CREATE TABLE "receptiondesk"."Session" (
     "id" TEXT NOT NULL,
     "shop" TEXT NOT NULL,
     "state" TEXT NOT NULL,

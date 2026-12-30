@@ -5,4 +5,8 @@ assert.equal(answerQuestion("discount code?").faqId,"discount");
 const u=answerQuestion("does it work with my obscure gadget xyz?");
 assert.equal(u.answered,false); assert.equal(u.captureLead,true);
 assert.deepEqual(TIERS.map(t=>t.price),[19,39,79]);
+const {withReceptionDeskSchema}=require("../app/lib/database-url.cjs");
+assert.equal(new URL(withReceptionDeskSchema("postgresql://u:p@h:5432/db")).searchParams.get("schema"),"receptiondesk");
+assert.equal(new URL(withReceptionDeskSchema("postgresql://u:p@h/db?sslmode=require&schema=public")).searchParams.get("schema"),"receptiondesk");
+assert.equal(new URL(withReceptionDeskSchema("postgresql://u:p@h/db?sslmode=require")).searchParams.get("sslmode"),"require");
 console.log("core tests passed");

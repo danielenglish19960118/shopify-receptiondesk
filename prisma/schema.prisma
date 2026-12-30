@@ -2,6 +2,8 @@
 // Only Shopify sessions are stored. No card data, no customer PII beyond
 // what Shopify session storage requires. Postgres via DATABASE_URL
 // (Northflank Postgres addon in production; never commit a real URL).
+// Shared with Recoverly: app/lib/database-url.cjs forces
+// ?schema=receptiondesk on DATABASE_URL for runtime and migrations.
 
 generator client {
   provider = "prisma-client-js"

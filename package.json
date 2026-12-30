@@ -27,7 +27,7 @@
     "build": "remix vite:build",
     "dev": "shopify app dev",
     "docker-start": "npm run setup && npm run start",
-    "setup": "prisma generate && prisma migrate deploy",
+    "setup": "node scripts/setup.cjs",
     "start": "remix-serve ./build/server/index.js",
     "test": "node test/core.test.cjs"
   },

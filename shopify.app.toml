@@ -2,7 +2,7 @@
 
 client_id = "cbed9f05e00642d70d3957a031b896bb"
 name = "ReceptionDesk"
-application_url = "https://example.com"
+application_url = "https://p01--receptiondesk--84qg298f94nw.code.run"
 embedded = true
 
 [webhooks]
@@ -23,4 +23,4 @@ optional_scopes = [ ]
 use_legacy_install_flow = false
 
 [auth]
-redirect_urls = [ ]
+redirect_urls = [ "https://p01--receptiondesk--84qg298f94nw.code.run/auth/callback" ]
